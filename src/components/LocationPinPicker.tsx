@@ -36,9 +36,11 @@ export const LocationPinPicker: React.FC<LocationPinPickerProps> = ({
       scrollWheelZoom: true,
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap',
-    }).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors',
+  maxZoom: 19,
+  referrerPolicy: 'origin',
+} as L.TileLayerOptions).addTo(map);
 
     const pinIcon = L.divIcon({
       className: 'adopt-me-picker-pin',

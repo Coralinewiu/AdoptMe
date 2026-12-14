@@ -529,9 +529,11 @@ export const LocatorSection: React.FC<LocatorSectionProps> = ({
       scrollWheelZoom: false,
     });
 
-    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
-      attribution: '&copy; OpenStreetMap contributors',
-    }).addTo(map);
+L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
+  attribution: '&copy; OpenStreetMap contributors',
+  maxZoom: 19,
+  referrerPolicy: 'origin',
+} as L.TileLayerOptions).addTo(map);
 
     map.on('click', (e: L.LeafletMouseEvent) => {
       if (!isPinningRef.current) return;
